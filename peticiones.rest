@@ -1,0 +1,88 @@
+###############
+### POSTS   ###
+###############
+
+### Listar todos los posts (cada post incluye todos los datos de su autor)
+GET http://localhost:3000/api/posts
+
+### Detalle de un post concreto
+GET http://localhost:3000/api/posts/1
+
+### Crear un post
+POST http://localhost:3000/api/posts
+Content-Type: application/json
+
+{
+    "titulo": "Mi primer post",
+    "descripcion": "Contenido del post de prueba.",
+    "categoria": "General",
+    "autor_id": 1
+}
+
+### Editar un post
+PUT http://localhost:3000/api/posts/1
+Content-Type: application/json
+
+{
+    "titulo": "Titulo actualizado",
+    "descripcion": "Descripcion actualizada.",
+    "categoria": "Backend",
+    "autor_id": 2
+}
+
+### Borrar un post
+DELETE http://localhost:3000/api/posts/8
+
+### Validacion: post invalido (faltan campos) -> 400
+POST http://localhost:3000/api/posts
+Content-Type: application/json
+
+{
+    "titulo": ""
+}
+
+
+###############
+### AUTORES ###
+###############
+
+### Listar todos los autores
+GET http://localhost:3000/api/autores
+
+### Detalle de un autor concreto
+GET http://localhost:3000/api/autores/1
+
+### Posts escritos por un autor concreto
+GET http://localhost:3000/api/autores/1/posts
+
+### Crear un autor
+POST http://localhost:3000/api/autores
+Content-Type: application/json
+
+{
+    "nombre": "Elena Soler",
+    "email": "elena.soler@blog.com",
+    "imagen": "https://i.pravatar.cc/150?img=5"
+}
+
+### Editar un autor
+PUT http://localhost:3000/api/autores/1
+Content-Type: application/json
+
+{
+    "nombre": "Ana Garcia Ruiz",
+    "email": "ana.garcia@blog.com",
+    "imagen": "https://i.pravatar.cc/150?img=1"
+}
+
+### Borrar un autor
+DELETE http://localhost:3000/api/autores/4
+
+### Validacion: autor con email invalido -> 400
+POST http://localhost:3000/api/autores
+Content-Type: application/json
+
+{
+    "nombre": "Test",
+    "email": "esto-no-es-email"
+}
